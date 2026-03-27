@@ -1,0 +1,28 @@
+build:
+  maxIssues: 10
+  excludeCorrectable: false
+
+style:
+  MagicNumber:
+    active: true
+    ignoreNumbers: [-1,0,1,2]
+
+  NamingConventionViolation:
+    active: true
+
+complexity:
+  LongMethod:
+    active: true
+    threshold: 30
+
+  LargeClass:
+    active: true
+    threshold: 500
+
+performance:
+  UnusedPrivateMember:
+    active: true
+
+potential-bugs:
+  DuplicateCaseInWhenExpression:
+    active: true
