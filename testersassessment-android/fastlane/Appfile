@@ -1,0 +1,8 @@
+# Author: Ankit Saluja
+# Automation QA
+
+# Application Package Name
+package_name("com.abnamro.apps.referenceandroid")
+
+# Google Play Store JSON key file path (uncomment when available)
+# json_key_file("path/to/your/play-store-credentials.json")

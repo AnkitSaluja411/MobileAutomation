@@ -1,0 +1,89 @@
+# Author: Ankit Saluja
+# Automation QA
+
+default_platform(:android)
+
+# ─── Standalone Lanes ──────────────────────────────────────────────────────────
+
+desc "Clean, Build and Run all Espresso Tests"
+lane :test do
+  gradle(task: "clean assembleDebug")
+  gradle(task: "connectedAndroidTest")
+end
+
+desc "Build Release APK"
+lane :deploy do
+  gradle(task: "assembleRelease")
+  # upload_to_play_store  # Uncomment when Play Store credentials are configured
+end
+
+desc "Run Test and Deploy"
+lane :ci do
+  test
+  deploy
+end
+
+# ─── Platform Lanes ────────────────────────────────────────────────────────────
+
+platform :android do
+
+  # ─── Test Lanes ──────────────────────────────────────────────────────────────
+
+  desc "Runs all Espresso Instrumented Tests"
+  lane :run_tests do
+    gradle(task: "clean assembleDebug")
+    gradle(
+      task: "connectedAndroidTest",
+      project_dir: "./"
+    )
+  end
+
+  desc "Clean and Run all Espresso Instrumented Tests"
+  lane :clean_and_test do
+    gradle(task: "clean")
+    gradle(
+      task: "connectedAndroidTest",
+      project_dir: "./"
+    )
+  end
+
+  # ─── Build Lanes ─────────────────────────────────────────────────────────────
+
+  desc "Builds the Debug APK"
+  lane :build do
+    gradle(task: "assembleDebug")
+  end
+
+  desc "Builds the Release APK"
+  lane :build_release do
+    gradle(
+      task: "assemble",
+      build_type: "Release"
+    )
+  end
+
+  # ─── CI/CD Lane ──────────────────────────────────────────────────────────────
+
+  desc "CI Pipeline: Clean, Build Debug and Run Tests"
+  lane :ci_pipeline do
+    gradle(task: "clean")
+    gradle(task: "assembleDebug")
+    gradle(
+      task: "connectedAndroidTest",
+      project_dir: "./"
+    )
+  end
+
+  desc "Deploy: Build Release and Upload to Play Store"
+  lane :deploy_to_store do
+    gradle(task: "assembleRelease")
+    # upload_to_play_store  # Uncomment when Play Store credentials are configured
+  end
+
+  # ─── Error Handling ──────────────────────────────────────────────────────────
+
+  error do |lane, exception|
+    puts "Error in lane [#{lane}]: #{exception.message}"
+  end
+
+end
